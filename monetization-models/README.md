@@ -68,3 +68,34 @@ One of the largest financial opportunities in 6G is the opening of the telco net
 *   **QoS-on-Demand (Quality of Service)**: Mobile gaming or mobile banking apps can trigger a high-priority network slice during a competitive match or a high-value financial transaction, paying a fraction of a cent per API call.
 *   **Sim Swap & Device ID Verification**: Financial institutions pay networks to verify if a SIM card has been swapped recently or if the device location matches the transaction location, mitigating fraud in real time.
 *   **Dynamic Location Verification**: Courier and logistics apps verify driver routes via cellular triangulation without relying on battery-draining GPS.
+
+---
+
+## ⚡ Technical Enabler: eBPF for Real-Time SLA Verification
+
+For the "Guarantee Economy" and outcome-based pricing models to succeed, operators must be able to verify and enforce Service Level Agreements (SLAs) and Service Level Objectives (SLOs) in real time without introducing measurement overhead.
+
+### The Role of eBPF in 6G Observability
+As outlined in research regarding eBPF-enabled 6G networking, **eBPF (extended Berkeley Packet Filter)** and **XDP (eXpress Data Path)** enable running sandboxed programs directly within the Linux kernel of cloud-native 6G user planes.
+
+```
+       [User Space Application]
+                  ▲
+                  │ API Requests & telemetry logs
+       ===========│=================================== [Telemetry Gap Bridged]
+       [Linux Kernel Space]
+       ┌────────────────────────┐
+       │   eBPF Sandbox Program │ <─── Attaches directly to network sockets
+       └──────────┬─────────────┘
+                  │ Ingests kernel packets with near-zero latency
+                  ▼
+       ┌────────────────────────┐
+       │   Network Data Plane   │
+       └────────────────────────┘
+```
+
+### Business and Operational Benefits:
+1.  **Bridging the Telemetry Gap**: Traditional telemetry tools run in user space and generate substantial CPU overhead, slowing down packet delivery. eBPF soundly monitors traffic, packet losses, and latencies directly within the kernel, providing vendor-neutral, protocol-level observability.
+2.  **Instantaneous SLA Enforcement**: If latency or packet loss metrics for a high-priority "autonomous vehicle" slice begin to degrade, eBPF programs detect it within microseconds and trigger the RIC (Radio Intelligent Controller) to reallocate radio resources, ensuring continuous SLA compliance.
+3.  **Auditable Billing Cryptography**: Telemetry data collected via eBPF is highly secure and tamper-proof. It can be fed directly into billing engines and smart contracts, providing cryptographic proof of service outcomes to justify premium outcome-based billing rates.
+

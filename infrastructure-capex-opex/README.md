@@ -53,3 +53,33 @@ Energy consumption (the electricity bill) represents a massive chunk of a mobile
 *   **Real-time Micro-Sleeps**: The RIC runs AI models that analyze traffic patterns. If traffic drops at a specific cell site (e.g., at 3:00 AM), the controller puts specific radio channels or entire sectors into a deep sleep state for milliseconds or minutes, waking them up instantly when a device requests access.
 *   **AI Beamforming**: Directing radio beams precisely at active devices rather than broadcasting signals across an entire sector. This reduces power output and minimizes RF interference.
 *   **Power Consumption Savings**: Deploying near-Real-Time and non-Real-Time RICs is projected to reduce overall radio network energy consumption by **10% to 15%**, providing immediate OpEx savings.
+
+---
+
+## 🖥️ AI-RAN and Compute Sharing Economics (arXiv:2603.28680)
+
+A major economic paradigm in 6G infrastructure design is the integration of the **AI-RAN Alliance** framework. In traditional networks, baseband processors (DUs/CUs) sit idle during low-traffic periods, wasting capital investment. 
+
+### The GPU-RAN Co-Sharing Framework
+As modeled in *Gemmi et al. (arXiv:2603.28680)*, operators deploy GPU-accelerated servers at the network edge to handle both physical-layer network processing (vRAN Layer 1) and external AI workloads (like LLM inference or computer vision).
+
+```
+               [GPU-RAN Edge Node Resource Sharing]
+               
+  ┌────────────────────────────────────────────────────────┐
+  │                 Shared GPU Infrastructure              │
+  └───────────────────────────┬────────────────────────────┘
+               ┌──────────────┴──────────────┐
+               ▼                             ▼
+  ┌────────────────────────┐    ┌────────────────────────┐
+  │  6G Network Processing  │    │  External AI Workloads  │
+  │  (vRAN L1 Accelerator)  │    │  (LLM Inference, etc.)  │
+  │  *Prioritized Traffic*  │    │  *Leased during idle*   │
+  └────────────────────────┘    └────────────────────────┘
+```
+
+### Key Techno-Economic Metrics
+*   **CapEx Overhead**: Deploying GPU-based accelerators rather than standard vRAN FEC cards increases node CapEx.
+*   **The Monetization Return**: Operators lease the excess/idle GPU capacity to enterprise AI tenants during off-peak times (e.g. night hours or mid-day low-mobile-usage valleys).
+*   **Return on Investment (ROI)**: The joint cost and revenue model shows that compute leasing can achieve up to an **8x ROI** on the additional accelerator spend across multiple serving densities, transforming the RAN from a pure cost center into a shared compute marketplace.
+

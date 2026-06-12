@@ -284,6 +284,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ntn: document.getElementById("input-rev-ntn"),
         qoe: document.getElementById("input-rev-qoe"),
         api: document.getElementById("input-rev-api"),
+        gpu: document.getElementById("input-rev-gpu"),
         cagr: document.getElementById("input-mon-cagr")
     };
 
@@ -292,6 +293,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ntn: document.getElementById("val-rev-ntn"),
         qoe: document.getElementById("val-rev-qoe"),
         api: document.getElementById("val-rev-api"),
+        gpu: document.getElementById("val-rev-gpu"),
         cagr: document.getElementById("val-mon-cagr")
     };
 
@@ -303,12 +305,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const ntnBase = parseFloat(monInputs.ntn.value);
         const qoeBase = parseFloat(monInputs.qoe.value);
         const apiBase = parseFloat(monInputs.api.value);
+        const gpuBase = parseFloat(monInputs.gpu.value);
         const cagr = parseFloat(monInputs.cagr.value) / 100;
 
         let dataIsac = [];
         let dataNtn = [];
         let dataQoe = [];
         let dataApi = [];
+        let dataGpu = [];
         let years = [];
 
         for (let yr = 1; yr <= 10; yr++) {
@@ -319,6 +323,7 @@ document.addEventListener("DOMContentLoaded", () => {
             dataNtn.push(parseFloat((ntnBase * multiplier).toFixed(2)));
             dataQoe.push(parseFloat((qoeBase * multiplier).toFixed(2)));
             dataApi.push(parseFloat((apiBase * multiplier).toFixed(2)));
+            dataGpu.push(parseFloat((gpuBase * multiplier).toFixed(2)));
         }
 
         if (monetizationChart) {
@@ -349,6 +354,11 @@ document.addEventListener("DOMContentLoaded", () => {
                         label: 'Open Gateway APIs',
                         data: dataApi,
                         backgroundColor: 'rgba(251, 146, 60, 0.75)',
+                    },
+                    {
+                        label: 'AI-RAN Compute Shared',
+                        data: dataGpu,
+                        backgroundColor: 'rgba(52, 211, 153, 0.75)',
                     }
                 ]
             },
@@ -389,7 +399,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 display.textContent = val.toLocaleString();
             } else if (inputId === "input-capex-cell" || inputId === "input-opex-cell") {
                 display.textContent = prefix + val.toLocaleString() + suffix;
-            } else if (inputId === "input-rev-isac" || inputId === "input-rev-ntn" || inputId === "input-rev-qoe" || inputId === "input-rev-api") {
+            } else if (inputId === "input-rev-isac" || inputId === "input-rev-ntn" || inputId === "input-rev-qoe" || inputId === "input-rev-api" || inputId === "input-rev-gpu") {
                 display.textContent = prefix + val.toFixed(1) + suffix;
             } else if (inputId === "input-discount-rate") {
                 display.textContent = val.toFixed(1) + suffix;
@@ -412,6 +422,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateDisplayVal("input-rev-ntn", "val-rev-ntn", "$", "M");
     updateDisplayVal("input-rev-qoe", "val-rev-qoe", "$", "M");
     updateDisplayVal("input-rev-api", "val-rev-api", "$", "M");
+    updateDisplayVal("input-rev-gpu", "val-rev-gpu", "$", "M");
     updateDisplayVal("input-mon-cagr", "val-mon-cagr", "", "%");
 
     // Recalculate simulation triggers
@@ -420,7 +431,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById(ctrlId).addEventListener("input", runSimulation);
     });
 
-    const monControls = ["input-rev-isac", "input-rev-ntn", "input-rev-qoe", "input-rev-api", "input-mon-cagr"];
+    const monControls = ["input-rev-isac", "input-rev-ntn", "input-rev-qoe", "input-rev-api", "input-rev-gpu", "input-mon-cagr"];
     monControls.forEach(ctrlId => {
         document.getElementById(ctrlId).addEventListener("input", runMonetizationSimulation);
     });

@@ -50,6 +50,25 @@ This repository is broken down into specialized domains, each containing referen
 
 ---
 
+## 📚 Key Reference Literature & Similar Research
+
+This repository aligns its economic assumptions and architectural taxonomies with the latest academic publications and industry whitepapers:
+
+1.  ### 📄 **[arXiv:2605.15553] Operator-Controlled 6G: From Connectivity Infrastructure to Guaranteed Digital Services**
+    *   *Author*: David Soldani (Rakuten Mobile)
+    *   *Core Thesis*: Argues that operators must reverse vendor-dependent hardware/software loops by establishing network control first. Introduces the **6G Control Compact** (own, federate, consume sovereignty model) and the outcome-priced **Guarantee Economy** model, validated by Rakuten Mobile's cloud-native Open RAN profit milestones.
+    *   *Direct Link*: [arXiv abstract page](https://arxiv.org/abs/2605.15553)
+
+2.  ### 📄 **[arXiv:2603.28680] A Techno-Economic Framework for Cost Modeling and Revenue Opportunities in Open and Programmable AI-RAN**
+    *   *Authors*: G. Gemmi, M. Polese, T. Melodia (Northeastern University)
+    *   *Core Thesis*: Evaluates the economics of deploying GPU-accelerated baseband architectures that co-share compute resource capacity with external AI workloads (like LLM inference) during valleys in mobile traffic, projecting up to an **8x ROI** on the additional GPU expenditures.
+    *   *Direct Link*: [arXiv abstract page](https://arxiv.org/abs/2603.28680)
+
+3.  ### 📄 **The Path to 6G Powered by eBPF**
+    *   *Focus*: Research investigating **eBPF** (extended Berkeley Packet Filter) and **XDP** for cloud-native Kubernetes containers to bridge the "Telemetry Gap" at the kernel level, enabling real-time SLA verification and dynamic performance assurance crucial for outcome-based pricing models.
+
+---
+
 ## 🛠️ How to Contribute
 We welcome community contributions, particularly datasets, financial models, and research briefs on spectrum auctions and deployment economics.
 1. Fork this repository.
@@ -58,3 +77,4 @@ We welcome community contributions, particularly datasets, financial models, and
 4. Open a Pull Request.
 
 *Disclaimer: All financial projections, timelines, and budgets are compiled from public reports, press releases, and industry publications. Actual outcomes are subject to standardizations, geopolitical developments, and carrier deployment roadmaps.*
+
