@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6G Telecom Money Dashboard & Simulator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-tower-cell logo-icon"></i>
+                <div class="brand-text">
+                    <h1>6G Money</h1>
+                    <span>Financial Suite</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="tab-overview">
+                    <i class="fa-solid fa-chart-line"></i> Market Overview
+                </button>
+                <button class="nav-item" data-tab="tab-simulator">
+                    <i class="fa-solid fa-calculator"></i> ROI & NPV Simulator
+                </button>
+                <button class="nav-item" data-tab="tab-monetization">
+                    <i class="fa-solid fa-coins"></i> Monetization Models
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="../README.md" class="back-link">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Resource Base
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="page-title">
+                    <h2 id="current-tab-title">6G Market Overview</h2>
+                    <p id="current-tab-desc">Global forecast models, investment data, and research timelines.</p>
+                </div>
+                <div class="system-time">
+                    <i class="fa-solid fa-clock"></i> <span id="clock-display">2026-06-11 20:51</span>
+                </div>
+            </header>
+
+            <!-- TAB 1: MARKET OVERVIEW -->
+            <section id="tab-overview" class="tab-content active">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="card-icon cyan"><i class="fa-solid fa-globe"></i></div>
+                        <div class="metric-info">
+                            <h3>Projected 6G Market (2036)</h3>
+                            <div class="metric-value">$110.5B</div>
+                            <span class="trend up"><i class="fa-solid fa-arrow-up"></i> +46% CAGR (2030-2036)</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="card-icon purple"><i class="fa-solid fa-landmark"></i></div>
+                        <div class="metric-info">
+                            <h3>EU SNS JU Budget</h3>
+                            <div class="metric-value">€1.8B+</div>
+                            <span class="trend"><i class="fa-solid fa-handshake"></i> Public-Private Co-Fund</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="card-icon pink"><i class="fa-solid fa-microchip"></i></div>
+                        <div class="metric-info">
+                            <h3>SK K-Network Fund</h3>
+                            <div class="metric-value">$324.5M</div>
+                            <span class="trend warning"><i class="fa-solid fa-bullseye"></i> Target Launch: 2028</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container-large card">
+                    <div class="card-header">
+                        <h4>6G Global Market Growth Outlook (Billions USD)</h4>
+                        <div class="chart-actions">
+                            <span class="source-tag">MarketsandMarkets Model</span>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="marketGrowthChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="grid-2-col">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>R&D Funding Commitments by Nation</h4>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="fundingChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>Timeline to Commercialization</h4>
+                        </div>
+                        <div class="timeline-visual">
+                            <div class="timeline-item done">
+                                <div class="timeline-badge"><i class="fa-solid fa-check"></i></div>
+                                <div class="timeline-detail">
+                                    <h5>2021-2024: Formulation Phase</h5>
+                                    <p>ITU-R framework finalized. Global vision and 6G key indicators established.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item active">
+                                <div class="timeline-badge"><i class="fa-solid fa-arrows-spin"></i></div>
+                                <div class="timeline-detail">
+                                    <h5>2024-2027: Standards Formulation</h5>
+                                    <p>3GPP Release 20 studies start. Lab prototyping and hardware validations kick off.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-badge"><i class="fa-solid fa-file-signature"></i></div>
+                                <div class="timeline-detail">
+                                    <h5>2028-2029: Standard Finalization</h5>
+                                    <p>3GPP Release 21 completes specifications. Production-ready hardware manufactured.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-badge"><i class="fa-solid fa-rocket"></i></div>
+                                <div class="timeline-detail">
+                                    <h5>2030: Commercial Year Zero</h5>
+                                    <p>Phase 1 commercial networks launch globally, focused on high-density urban zones.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: ROI & NPV SIMULATOR -->
+            <section id="tab-simulator" class="tab-content">
+                <div class="grid-simulator">
+                    <!-- Simulator Settings Panel -->
+                    <div class="card control-panel">
+                        <div class="card-header border-bottom">
+                            <h4>Simulation Parameters</h4>
+                            <button id="btn-reset" class="btn btn-secondary btn-sm"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                        </div>
+                        <div class="panel-section">
+                            <h5>Network Dimensioning</h5>
+                            <div class="control-group">
+                                <div class="control-label">
+                                    <span>Small Cell Sites Count</span>
+                                    <span class="value-display" id="val-sites">1,000</span>
+                                </div>
+                                <input type="range" id="input-sites" min="100" max="10000" step="100" value="1000">
+                            </div>
+                            <div class="control-group">
+                                <div class="control-label">
+                                    <span>Baseline CapEx per Site</span>
+                                    <span class="value-display" id="val-capex-cell">$15,000</span>
+                                </div>
+                                <input type="range" id="input-capex-cell" min="5000" max="50000" step="1000" value="15000">
+                            </div>
+                            <div class="control-group">
+                                <div class="control-label">
+                                    <span>Baseline Annual OpEx/Site</span>
+                                    <span class="value-display" id="val-opex-cell">$3,000</span>
+                                </div>
+                                <input type="range" id="input-opex-cell" min="1000" max="10000" step="500" value="3000">
+                            </div>
+                        </div>
+
+                        <div class="panel-section">
+                            <h5>Open RAN & AI Optimization Factors</h5>
+                            <div class="control-group">
+                                <div class="control-label">
+                                    <span>Open RAN CapEx Savings (%)</span>
+                                    <span class="value-display" id="val-oran-savings">8%</span>
+                                </div>
+                                <input type="range" id="input-oran-savings" min="0" max="25" step="1" value="8">
+                            </div>
+                            <div class="control-group">
+                                <div class="control-label">
+                                    <span>RIC/AI Energy OpEx Savings (%)</span>
+                                    <span class="value-display" id="val-ric-savings">15%</span>
+                                </div>
+                                <input type="range" id="input-ric-savings" min="0" max="30" step="1" value="15">
+                            </div>
+                        </div>
+
+                        <div class="panel-section">
+                            <h5>Financial Rates</h5>
+                            <div class="control-group">
+                                <div class="control-label">
+                                    <span>Annual ARPU Growth Rate (%)</span>
+                                    <span class="value-display" id="val-arpu-growth">6%</span>
+                                </div>
+                                <input type="range" id="input-arpu-growth" min="1" max="15" step="1" value="6">
+                            </div>
+                            <div class="control-group">
+                                <div class="control-label">
+                                    <span>Discount Rate (Cost of Capital)</span>
+                                    <span class="value-display" id="val-discount-rate">8.0%</span>
+                                </div>
+                                <input type="range" id="input-discount-rate" min="3" max="15" step="0.5" value="8.0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulator Outputs & Visuals -->
+                    <div class="results-panel">
+                        <div class="simulator-metrics">
+                            <div class="sim-metric-card">
+                                <span class="lbl">Capital Exp. (CapEx)</span>
+                                <div class="val text-orange" id="res-total-capex">$13.80M</div>
+                                <span class="sub" id="res-baseline-comparison">Save $1.20M vs. Traditional</span>
+                            </div>
+                            <div class="sim-metric-card">
+                                <span class="lbl">Project NPV (10 Years)</span>
+                                <div class="val text-green" id="res-npv">$8.42M</div>
+                                <span class="sub" id="res-npv-status">Feasible Investment</span>
+                            </div>
+                            <div class="sim-metric-card">
+                                <span class="lbl">Return on Investment (ROI)</span>
+                                <div class="val text-cyan" id="res-roi">161%</div>
+                                <span class="sub" id="res-payback">Payback: 4.8 Years</span>
+                            </div>
+                        </div>
+
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h4>Cumulative Net Cash Flows (10-Year Horizon)</h4>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="roiChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: MONETIZATION MODELS -->
+            <section id="tab-monetization" class="tab-content">
+                <div class="grid-monetization">
+                    <div class="card card-inputs">
+                        <div class="card-header border-bottom">
+                            <h4>Monetization Growth Config</h4>
+                        </div>
+                        <div class="panel-section">
+                            <h5>Starting Revenue Share (Year 1)</h5>
+                            <div class="control-group">
+                                <div class="control-label">
+                                    <span>Integrated Sensing (ISAC)</span>
+                                    <span class="value-display" id="val-rev-isac">$2.0M</span>
+                                </div>
+                                <input type="range" id="input-rev-isac" min="0.5" max="5.0" step="0.5" value="2.0">
+                            </div>
+                            <div class="control-group">
+                                <div class="control-label">
+                                    <span>Direct-to-Device (NTN)</span>
+                                    <span class="value-display" id="val-rev-ntn">$1.5M</span>
+                                </div>
+                                <input type="range" id="input-rev-ntn" min="0.5" max="5.0" step="0.5" value="1.5">
+                            </div>
+                            <div class="control-group">
+                                <div class="control-label">
+                                    <span>Outcome-based QoE Slicing</span>
+                                    <span class="value-display" id="val-rev-qoe">$3.0M</span>
+                                </div>
+                                <input type="range" id="input-rev-qoe" min="0.5" max="5.0" step="0.5" value="3.0">
+                            </div>
+                            <div class="control-group">
+                                <div class="control-label">
+                                    <span>Open Gateway API Calls</span>
+                                    <span class="value-display" id="val-rev-api">$1.0M</span>
+                                </div>
+                                <input type="range" id="input-rev-api" min="0.5" max="5.0" step="0.5" value="1.0">
+                            </div>
+                        </div>
+                        <div class="panel-section">
+                            <h5>Target Revenue Growth</h5>
+                            <div class="control-group">
+                                <div class="control-label">
+                                    <span>Annual Revenue CAGR (%)</span>
+                                    <span class="value-display" id="val-mon-cagr">12%</span>
+                                </div>
+                                <input type="range" id="input-mon-cagr" min="5" max="30" step="1" value="12">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="results-monetization">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Use-Case Revenue Projections (10-Year Growth)</h4>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="monetizationChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card info-box bg-dark-glass">
+                            <h5><i class="fa-solid fa-circle-info text-cyan"></i> About 6G Monetization Strategies</h5>
+                            <p>This simulator models high-margin value-added services. The traditional model of charging per gigabyte of data transfers is replaced with service capability revenues, such as Integrated Sensing (ISAC), direct satellite routing (NTN), and security APIs.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>
