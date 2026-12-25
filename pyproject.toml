@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telco6g-economics"
+version = "1.0.0"
+description = "6G Telecom Monetization, CapEx/OpEx TCO, NPV, and Network Slice ROI Toolkit"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+telco6g-cli = "telco6g.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["telco6g*"]
