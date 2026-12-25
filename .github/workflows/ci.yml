@@ -17,6 +17,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
       - name: Validate JavaScript syntax and project structure
         run: |
           for f in $(find . -name '*.js' -not -path './.git/*' -not -path '*/node_modules/*'); do
@@ -24,3 +27,9 @@ jobs:
           done
           test -s README.md
           test -s LICENSE
+      - name: Lint, security scan, and test telco6g Python engine
+        run: |
+          python -m pip install --upgrade pip pytest ruff bandit
+          ruff check telco6g tests --select E9,F63,F7,F82
+          bandit -r telco6g -ll -q
+          PYTHONPATH=. pytest -v
